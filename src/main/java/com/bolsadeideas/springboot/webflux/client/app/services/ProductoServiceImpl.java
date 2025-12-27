@@ -1,16 +1,15 @@
 package com.bolsadeideas.springboot.webflux.client.app.services;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON;
+import static org.springframework.http.MediaType.MULTIPART_FORM_DATA;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.http.codec.multipart.FilePart;
-
-import static org.springframework.http.MediaType.*;
 import org.springframework.stereotype.Service;
 // import static org.springframework.web.reactive.function.BodyInserters.*;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -44,6 +43,7 @@ public class ProductoServiceImpl implements ProductoService {
 		// .flatMap(response -> response.bodyToMono(Producto.class));
 	}
 
+	@SuppressWarnings("null")
 	@Override
 	public Mono<ProductoEntity> save(ProductoEntity producto) {
 		return client.post()
@@ -55,6 +55,7 @@ public class ProductoServiceImpl implements ProductoService {
 				.bodyToMono(ProductoEntity.class);
 	}
 
+	@SuppressWarnings("null")
 	@Override
 	public Mono<ProductoEntity> update(ProductoEntity producto, String id) {
 
@@ -67,6 +68,7 @@ public class ProductoServiceImpl implements ProductoService {
 				.bodyToMono(ProductoEntity.class);
 	}
 
+	@SuppressWarnings("null")
 	@Override
 	public Mono<Void> delete(String id) {
 		return client.delete().uri("/{id}", Collections.singletonMap("id", id))
@@ -74,6 +76,7 @@ public class ProductoServiceImpl implements ProductoService {
 				.bodyToMono(Void.class);
 	}
 
+	@SuppressWarnings("null")
 	@Override
 	public Mono<ProductoEntity> upload(FilePart file, String id) {
 		MultipartBodyBuilder parts = new MultipartBodyBuilder();

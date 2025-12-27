@@ -27,11 +27,13 @@ public class ProductoHandler {
 	@Autowired
 	private ProductoService service;
 
+	@SuppressWarnings("null")
 	public Mono<ServerResponse> listar(ServerRequest request) {
 		return ServerResponse.ok().contentType(APPLICATION_JSON)
 				.body(service.findAll(), ProductoEntity.class);
 	}
 
+	@SuppressWarnings("null")
 	public Mono<ServerResponse> ver(ServerRequest request) {
 		String id = request.pathVariable("id");
 		return errorHandler(
@@ -41,6 +43,7 @@ public class ProductoHandler {
 						.switchIfEmpty(ServerResponse.notFound().build()));
 	}
 
+	@SuppressWarnings("null")
 	public Mono<ServerResponse> crear(ServerRequest request) {
 		Mono<ProductoEntity> producto = request.bodyToMono(ProductoEntity.class);
 
@@ -63,6 +66,7 @@ public class ProductoHandler {
 				});
 	}
 
+	@SuppressWarnings("null")
 	public Mono<ServerResponse> editar(ServerRequest request) {
 		Mono<ProductoEntity> producto = request.bodyToMono(ProductoEntity.class);
 		String id = request.pathVariable("id");
@@ -81,6 +85,7 @@ public class ProductoHandler {
 				service.delete(id).then(ServerResponse.noContent().build()));
 	}
 
+	@SuppressWarnings("null")
 	public Mono<ServerResponse> upload(ServerRequest request) {
 		String id = request.pathVariable("id");
 		return errorHandler(
